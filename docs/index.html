@@ -1,0 +1,179 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>QYMD Pocket · Moon Walk</title>
+<style>
+*{box-sizing:border-box}
+body{--ink:#151518;--paper:#fafaf5;margin:0;background:radial-gradient(#cecec8 .65px,transparent .8px) 0 0/6px 6px,#edede8;color:var(--ink);font:700 14px/1.45 "Courier New",monospace}
+button,a{font:inherit;color:inherit;cursor:pointer;text-decoration:none;border:0;padding:0;background:none;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px dashed #818182;outline-offset:3px}
+main{max-width:990px;margin:auto;padding:24px 24px 46px}
+header,.strip,footer,nav,.bar{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:0 1% 14px;border-bottom:2px solid;margin:0 0 24px}
+.brand{display:flex;align-items:center;gap:10px;font-size:20px;font-weight:900;letter-spacing:-1px}
+.brand i{background:var(--ink);color:var(--paper);padding:1px 7px;letter-spacing:1px;font-style:normal}
+nav{font-size:13px;gap:20px}nav button:hover,nav button.on,nav a:hover,footer a:hover{text-decoration:underline;text-underline-offset:4px}
+#machine{position:relative;aspect-ratio:536/218;filter:drop-shadow(0 7px 0 #15151824);container-type:inline-size}
+img{display:block;width:100%;image-rendering:pixelated}
+#panel{position:absolute;left:18.657%;top:18.35%;width:62.686%;height:62.385%;background:var(--ink);color:var(--paper);font-size:1.75cqw;display:flex;flex-direction:column;justify-content:center;padding:1.3cqw 2cqw;overflow:hidden;line-height:1.35}
+[hidden]{display:none!important}
+#panel h2{font-size:2.2cqw;margin:0 0 1cqw;letter-spacing:.14em;border-bottom:1px dashed;padding-bottom:.6cqw}
+#panel button,#panel a{text-align:left;display:block;padding:.34cqw .65cqw;width:100%;white-space:nowrap}
+#panel button:hover,#panel .sel,#panel a:hover{background:var(--paper);color:var(--ink)}
+#panel button:focus-visible,#panel a:focus-visible{outline-offset:0;outline-width:1px}
+#panel small{font-size:1.42cqw;opacity:.8}
+#panel p{margin:.8cqw 0;line-height:1.65}
+#panel .home{position:absolute;inset:0;background:transparent!important;color:white}
+#panel:has(.home){background:none;padding:0}
+#panel .home:hover{box-shadow:inset 0 0 0 1px #fff}
+.hit{position:absolute;transform:translate(-50%,-50%);width:7%;aspect-ratio:1;border-radius:50%}
+.hit:hover,.hit:active,.pressed{background:#fff3;box-shadow:0 0 0 2px #0002}
+#dpad{position:absolute;left:3.5%;top:32%;width:11%;height:27%;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr)}
+#dpad button:hover{background:#fff3}
+.start{left:11.3%;top:73%;width:6%;height:13%}.select{left:6.7%;top:73%;width:4.5%;height:13%}
+.guide{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;margin:20px 0 28px;gap:8px 24px;font-size:13px}
+kbd{font:inherit;display:inline-block;min-width:21px;background:var(--paper);padding:0 4px;border:1.5px solid;border-radius:4px;box-shadow:0 2px var(--ink);text-align:center;margin-right:6px}
+.strip{margin:0 1% 15px;letter-spacing:.12em}.strip:after{content:"";flex:1;height:4px;border-block:1px solid}.strip span{order:2}
+#rack{display:flex;justify-content:space-evenly;gap:2%;padding:0 3%}
+#rack button{position:relative;width:29%;transition:transform .14s steps(3);filter:drop-shadow(0 4px #1515181c)}
+#rack button:hover,#rack button:focus-visible,#rack .on{transform:translateY(-8px)}
+footer{margin:24px 1% 0;border-top:1px solid;padding:14px 0;font-size:12px}
+.bar{padding:10px 16px;background:var(--ink);color:var(--paper);flex-wrap:wrap}
+.bar a{text-decoration:underline}#video{margin-bottom:24px;background:var(--paper);border:2px solid}
+iframe{display:block;max-width:100%;width:560px;aspect-ratio:16/9;margin:auto;min-height:200px;border:none}
+#video p{margin:12px}#video a{font-weight:bold}
+.pets svg{width:14cqw;height:9cqw;fill:currentColor}
+#panel .pets{display:flex;gap:2cqw;align-items:end}
+#panel .pets .sel{outline:1px dashed var(--paper);background:none;color:var(--paper)}
+#panel .pets button{width:32%;text-align:center}
+#panel .pets svg.pop{animation:pop .5s steps(4)}
+@keyframes pop{50%{transform:translateY(-2cqw)}}
+@media(max-width:680px){main{padding:16px 9px}header{flex-wrap:wrap;gap:10px;margin-bottom:15px}nav{font-size:12px;gap:12px}.brand{font-size:16px}.guide{gap:10px;font-size:11px;margin:14px 0 24px}.strip{font-size:12px}#rack{padding:0;gap:0}#rack button{width:33%}footer{font-size:10px}.bar{font-size:12px;gap:8px}#machine.open{aspect-ratio:1.7}#machine.open>img,.open #dpad,.open .hit{display:none}#machine.open #panel{inset:0;width:100%;height:100%;font-size:3.45cqw;border-radius:10px;padding:4cqw}#panel h2{font-size:4cqw}#panel small{font-size:3cqw}#panel button,#panel a{padding:1cqw}.pets svg{width:21cqw;height:17cqw}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+.disc{position:absolute;right:2cqw;top:8.8cqw;width:12.5cqw;aspect-ratio:1;border:2px solid white;border-radius:50%;background:radial-gradient(circle,var(--ink) 4%,white 5% 22%,transparent 23%),repeating-radial-gradient(circle,transparent 0 7%,#55555a 8% 9%),conic-gradient(var(--ink) 12%,#aaa 13% 18%,var(--ink) 19% 62%,#aaa 63% 68%,var(--ink) 69%);animation:rotate 6s linear infinite;cursor:pointer}
+@keyframes rotate{to{transform:rotate(360deg)}}
+#panel:has(.disc) .list{margin-right:13cqw}
+@media(max-width:680px){.disc{top:19cqw;right:3cqw;width:16cqw}#panel:has(.disc) .list{margin-right:17cqw;font-size:3cqw}}
+.pets svg{display:block;margin:0 auto 1cqw}#panel .pets button:hover{background:var(--ink);color:var(--paper);outline:1px dashed}#panel .pets button:hover svg{transform:translateY(-.5cqw)}#save{font-variant-numeric:tabular-nums}
+#panel .stats{font-size:1.55cqw;line-height:1.6;margin:.1cqw 0 .65cqw}
+#panel .stats div{display:flex;justify-content:space-between}
+#panel .stats i{font-style:normal;color:#bbb}
+@media(max-width:680px){#panel .stats{font-size:3.05cqw}nav{flex-wrap:wrap}#panel .list button{padding-block:.7cqw}}
+</style>
+<main>
+<header><button class="brand" data-action="home"><i>QYMD</i> POCKET</button>
+<nav><button id="save" data-action="save">存档</button><button data-action="music">♫ 音乐</button><button data-action="pets">宠物房</button><button data-action="about">关于我</button><a href="https://github.com/qymd-NOT-official/qymd-NOT-official/issues" target="_blank" rel="noopener">留言 ↗</a></nav></header>
+<div id="machine">
+<img src="assets/pocket.gif" alt="月下散步，三位小伙伴沿着湖岸前进">
+<div id="panel"></div>
+<div id="dpad"><button style="grid-column:2" data-action="prev" aria-label="上"></button><button style="grid-area:2/1" data-action="prev" aria-label="左"></button><button style="grid-area:2/3" data-action="next" aria-label="右"></button><button style="grid-area:3/2" data-action="next" aria-label="下"></button></div>
+<button class="hit" style="left:94.4%;top:39%" data-action="go" aria-label="A 确定"></button>
+<button class="hit" style="left:88.4%;top:50%" data-action="back" aria-label="B 返回"></button>
+<button class="hit start" data-action="menu" aria-label="START 菜单"></button>
+<button class="hit select" data-action="next" aria-label="SELECT 选择"></button>
+</div>
+<div class="guide"><button data-action="menu"><kbd>START</kbd>菜单</button><button data-action="next"><kbd>← →</kbd>选择</button><button data-action="go"><kbd>A</kbd>确定</button><button data-action="back"><kbd>B</kbd>返回</button></div>
+<section id="video" hidden><div class="bar"><strong id="track"></strong><a id="source" target="_blank" rel="noopener">YouTube ↗</a><button id="retry">重试</button><button id="close" aria-label="关闭播放器">✕ 关闭</button></div><div id="player"></div></section>
+<div class="strip">GAME LIBRARY <span>03 / 03</span></div>
+<div id="rack">
+<button data-action="0"><img src="assets/takopus.gif" alt="Takopus 本丸助手"></button>
+<button data-action="1"><img src="assets/hasebe-koshirae-notes.gif" alt="压切长谷部刀拵考证"></button>
+<button data-action="2"><img src="assets/node-doctor.gif" alt="节点医生"></button>
+</div>
+<footer><span>QYMD / SAVE 01 · WALKING MY FAVORITES</span><a href="https://github.com/qymd-NOT-official" target="_blank" rel="noopener">GITHUB ↗</a></footer></main><script>
+const $=id=>document.getElementById(id), panel=$('panel'), url='https://github.com/qymd-NOT-official/'
+const games=[['Takopus','一个会慢慢认识你的刀剑乱舞助手。<br>只靠规则和经验，饭团能有多聪明？','Takopus'],['HASEBE / 1575','信长赠刀时，压切长谷部配着怎样的拵？<br>一段从史料、旧藏与实物出发的考证。','hasebe-koshirae-notes'],['NODE DOCTOR','给代理节点做体检，给掉线的出口找替补。<br>一位用 Python 写成的值班医生。','node-doctor']]
+const music=[['1000年生きてる','いよわ feat. 初音ミク','3em-J9yYPAo'],['City Blue','Mili','dUThbdoat00']]
+const pets=['K3','NULL','FISH'], shapes=['----------#--#--/---------######-/---------##-##-#/##-------######-/--###########---/--##########----/--##########----/--##-#---#-#----','---------#---#--/---------#####--/--------##-##-#-/--###########---/-###--##-#-#----/####--###-###---/#-#########-----/--#-#---#-#-----','------####----/#----#######--/##--######-##-/##############/##--########--/#----######---/------###-----']
+// One local save per browser. Only store counters and unlocked IDs.
+const slot='qymd-pocket.save.1'
+let restored={},saved=false
+try{restored=JSON.parse(localStorage.getItem(slot))||{}}catch{}
+const counts=pets.map((_,i)=>Number.isSafeInteger(restored.pets?.[i])&&restored.pets[i]>0?restored.pets[i]:0)
+const cards=new Set(games.map(g=>g[2]).filter(id=>Array.isArray(restored.cards)&&restored.cards.includes(id)))
+const tracks=new Set(music.map(m=>m[2]).filter(id=>Array.isArray(restored.tracks)&&restored.tracks.includes(id)))
+let bonus=restored.bonus===true
+const trophies=()=>[
+ [cards.size===games.length,'卡带收藏家','插入三张卡带',cards.size+'/3'],
+ [counts.every(Boolean),'散步小队','摸摸每个伙伴',counts.filter(Boolean).length+'/3'],
+ [tracks.size===music.length,'双面唱片','点播两首原唱',tracks.size+'/2'],
+ [bonus,'千年存档','试试点唱片','？']
+]
+function save(){
+ try{
+   localStorage.setItem(slot,JSON.stringify({pets:counts,cards:[...cards],tracks:[...tracks],bonus}))
+   saved=true
+ }catch{saved=false}
+ $('save').textContent='★ 存档 '+trophies().filter(t=>t[0]).length+'/4'
+}
+save()
+const journal=[
+ ['07.27','Takopus 的第一张卡带','0'],
+ ['09.23','开始追查长谷部的拵','1'],
+ ['10.03','第一次带它们散步','walk'],
+ ['11.26','节点医生来值班了','2'],
+ ['12.21','掌机开机，三位伙伴到齐','home']
+]
+let mode='home',row=0,items=[],game=0,petMsg='选一位小伙伴摸摸。',code='',playing=-1
+function icon(i){return '<svg viewBox="0 0 18 12" shape-rendering="crispEdges">'+shapes[i].split('/').map((s,y)=>[...s].map((v,x)=>v==='#'?'<rect x="'+(x+1)+'" y="'+(y+2)+'" width="1" height="1"/>':'').join('')).join('')+'</svg>'}
+function show(next,r=0){mode=next;row=r;if(mode==='game')cards.add(games[game][2]);if(mode==='secret')bonus=true;save();paint()}
+function paint(){
+let title='',info='',body=''
+$('machine').classList.toggle('open',mode!=='home')
+document.querySelectorAll('nav button,#rack button').forEach(b=>b.classList.toggle('on',b.dataset.action===(mode==='game'?String(game):mode)))
+items=[]
+switch(mode){
+case 'home':panel.innerHTML='<button class="home" aria-label="按 START 开机" data-action="menu"></button>';return
+case 'menu':title='QYMD / SAVE 01';items=[['GAME LIBRARY　游戏卡带','library'],['MUSIC PLAYER　音乐','music'],['PET ROOM　宠物房','pets'],['ABOUT ME　个人档案','about'],['SAVE FILE　存档','save']];break
+case 'save':
+ title='SAVE 01　/　'+(saved?'已保存到此浏览器':'仅本次有效')
+ body=trophies().map(([won,name,hint,n])=>'<div><span>'+(won?'★ '+name:'☆ '+hint)+'</span><i>'+(won?'GET!':n)+'</i></div>').join('')
+ info='<div class="stats">'+body+'</div>'
+ items=[['QYMD 的纪念日','journal'],['回到主菜单','menu']];break
+case 'journal':
+ title='QYMD　/　2026'
+ items=journal.map(([date,title,action])=>[date+'　'+title,action]);break
+case 'library':title='GAME LIBRARY';items=games.map((g,i)=>['0'+(i+1)+'　'+g[0],String(i)]);break
+case 'game':title='0'+(game+1)+' / '+games[game][0];info=games[game][1];items=[['打开项目　GITHUB ↗','repo'],['退出卡带','library']];break
+case 'music':title='SOUND TEST　♪';info='<small>原唱 / ORIGINAL　 ·　 A 播放　 B 返回</small>';items=music.map((m,i)=>[(i===playing?'♫ ':'0'+(i+1)+' ')+m[0]+'　'+m[1],'track'+i]);break
+case 'secret':title='BONUS TRACK　♥';info='给你和 K3。<br>1000年生きてる。';items=[['♪ いよわ feat. 初音ミク','track0']];break
+case 'pets':title='PET ROOM　03 / 03';info=petMsg;items=pets.map((p,i)=>[icon(i)+p+' ♥ '+counts[i],'pet'+i]);break
+case 'about':title='PLAYER 01 / 企业名单';info='qymd-NOT-official　·　LOCATION 404<br>养一只狗，养一头牛，还要遛一条鱼。';items=[['GitHub ↗','profile'],['给我留言 ↗','guest']];break
+}
+body=items.map(([name,act],i)=>'<button class="'+(row===i?'sel':'')+'" data-action="'+act+'">'+(mode==='pets'?'':row===i?'▶　':'　　')+name+'</button>').join('')
+panel.innerHTML=(mode==='music'||mode==='secret'?'<div class="disc" title="★"></div>':'')+'<h2>'+title+'</h2>'+(mode==='save'?info:info?'<p>'+info+'</p>':'')+'<div class="'+(mode==='pets'?'pets':'list')+'">'+body+'</div>'
+}
+function play(i){
+const [song,artist,id]=music[i];playing=i;tracks.add(id);save();if(mode==='music')row=i
+$('video').hidden=false;$('track').textContent=song+' / '+artist;$('source').href='https://www.youtube.com/watch?v='+id
+const local=location.protocol==='file:'
+$('player').replaceChildren()
+if(local){
+const p=document.createElement('p');p.textContent='本地预览 · 点右上角 YouTube 听原唱。网页部署后可在这里播放。';$('player').append(p)
+window.open($('source').href,'_blank','noopener')
+}else{
+const frame=document.createElement('iframe');frame.title=song;frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.referrerPolicy='strict-origin-when-cross-origin';frame.src='https://www.youtube-nocookie.com/embed/'+id+'?autoplay=1&playsinline=1';$('player').append(frame)
+}
+paint();$('video').scrollIntoView({block:'nearest'})
+}
+$('retry').onclick=()=>play(playing)
+$('close').onclick=()=>{$('player').replaceChildren();$('video').hidden=true;playing=-1;paint()}
+function act(k){
+if(!k)return
+if(k==='go')return act(mode==='home'?'menu':items[row][1])
+if(k==='next'||k==='prev'){if(mode==='home')return show('menu');row=(row+(k==='next'?1:-1)+items.length)%items.length;paint();return}
+if(k==='back')return show(({journal:'save',menu:'home',home:'home',game:'library',secret:'music'})[mode]||'menu',mode==='game'?game:0)
+if(k==='walk'){window.open(url+'qymd-NOT-official/blob/main/assets/walking-my-favorites.gif','_blank','noopener');return}
+if(k==='repo'||k==='profile'||k==='guest'){window.open(url+(k==='repo'?games[game][2]:k==='guest'?'qymd-NOT-official/issues':''),'_blank','noopener');return}
+if(/^[0-2]$/.test(k)){game=Number(k);return show('game')}
+if(k.startsWith('track'))return play(Number(k.slice(-1)))
+if(/^pet[012]$/.test(k)){row=Number(k.slice(-1));counts[row]++;save();petMsg=['汪！　K3 摇起了尾巴。','哞。　NULL 慢慢嚼着草。','咕噜咕噜。　鱼吐了个泡泡。'][row];paint();panel.querySelector('.sel svg').classList.add('pop');return}
+show(k)
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b)act(b.dataset.action);else if(mode==='music'&&e.target.closest('.disc'))show('secret')})
+document.addEventListener('keydown',e=>{
+if(e.altKey||e.ctrlKey||e.metaKey||e.repeat)return
+if(e.key==='Enter'&&e.target.closest('a,button'))return
+const k=e.key.toLowerCase()
+code=(code+k).slice(-4);if(code==='1000')return show('secret')
+const a=({arrowleft:'prev',arrowup:'prev',arrowdown:'next',arrowright:'next',enter:'go',a:'go',b:'back',escape:'back',s:'menu'})[k]
+if(a){e.preventDefault();act(a)}
+})
+paint()
+</script></html>
