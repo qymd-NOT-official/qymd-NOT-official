@@ -55,6 +55,21 @@ iframe{display:block;max-width:100%;width:560px;aspect-ratio:16/9;margin:auto;mi
 #panel .stats div{display:flex;justify-content:space-between}
 #panel .stats i{font-style:normal;color:#bbb}
 @media(max-width:680px){#panel .stats{font-size:3.05cqw}nav{flex-wrap:wrap}#panel .list button{padding-block:.7cqw}}
+#rack{padding:0 1%;gap:1%}#rack button{width:19.2%}
+#panel .lab{display:flex;align-items:center;justify-content:space-around;font-size:1.72cqw;line-height:1.43}
+.lab img{width:18cqw}.lab b{letter-spacing:.2em}.quote{font-size:1.62cqw;text-align:center;margin:.6cqw 0}
+#panel .pets{gap:.6cqw}#panel .pets button{width:24%;padding-inline:0}.pets svg{width:12cqw}
+@media(max-width:680px){
+#rack{gap:9px 1%}#rack button{width:32%}
+#panel .lab{font-size:3.1cqw}.lab img{width:33cqw}.quote{font-size:3cqw;margin:1.2cqw 0}
+.pets svg{width:18cqw}
+}
+#panel:has(canvas){padding:0;background:#151320;color:#fff5da}
+#panel canvas{width:100%;height:auto;image-rendering:pixelated}
+.idtag,#panel #cast{position:absolute;left:4%;font-size:1.85cqw;letter-spacing:.05em}
+.idtag{top:6%;background:#151320;padding:0 .3em}.idtag small{color:#ffd376}
+#panel #cast{bottom:2%;text-align:center;width:92%;padding:0}
+@media(max-width:680px){#machine.open:has(canvas){aspect-ratio:2.25}#machine.open #panel:has(canvas){padding:0}.idtag,#panel #cast{font-size:3.2cqw}}
 </style>
 <main>
 <header><button class="brand" data-action="home"><i>QYMD</i> POCKET</button>
@@ -70,19 +85,20 @@ iframe{display:block;max-width:100%;width:560px;aspect-ratio:16/9;margin:auto;mi
 </div>
 <div class="guide"><button data-action="menu"><kbd>START</kbd>菜单</button><button data-action="next"><kbd>← →</kbd>选择</button><button data-action="go"><kbd>A</kbd>确定</button><button data-action="back"><kbd>B</kbd>返回</button></div>
 <section id="video" hidden><div class="bar"><strong id="track"></strong><a id="source" target="_blank" rel="noopener">YouTube ↗</a><button id="retry">重试</button><button id="close" aria-label="关闭播放器">✕ 关闭</button></div><div id="player"></div></section>
-<div class="strip">GAME LIBRARY <span>04 / 04</span></div>
+<div class="strip">GAME LIBRARY <span>05 / 05</span></div>
 <div id="rack">
 <button data-action="0"><img src="assets/takopus.gif" alt="Takopus 本丸助手"></button>
 <button data-action="1"><img src="assets/hasebe-koshirae-notes.gif" alt="压切长谷部刀拵考证"></button>
 <button data-action="2"><img src="assets/node-doctor.gif" alt="节点医生"></button>
 <button data-action="3"><img src="assets/rvc-cover-workflow.gif" alt="RVC Cover 翻唱工作流"></button>
+<button data-action="4"><img src="assets/hamster.gif" alt="28.84M 私藏版仓鼠"></button>
 </div>
 <footer><span>QYMD / SAVE 01 · WALKING MY FAVORITES</span><a href="https://github.com/qymd-NOT-official" target="_blank" rel="noopener">GITHUB ↗</a></footer></main><script>
 const $=id=>document.getElementById(id), panel=$('panel'), url='https://github.com/qymd-NOT-official/'
 const games=[['Takopus','一个会慢慢认识你的刀剑乱舞助手。<br>只靠规则和经验，饭团能有多聪明？','Takopus'],['HASEBE / 1575','信长赠刀时，压切长谷部配着怎样的拵？<br>一段从史料、旧藏与实物出发的考证。','hasebe-koshirae-notes'],['NODE DOCTOR','给代理节点做体检，给掉线的出口找替补。<br>一位用 Python 写成的值班医生。','node-doctor'],
- ['RVC COVER','从分离人声、分析音域到拼接混音。<br>仅含翻唱工作流，长谷部请自备。','rvc-cover-workflow']]
+ ['RVC COVER','从分离人声、分析音域到拼接混音。<br>仅含翻唱工作流，长谷部请自备。','rvc-cover-workflow'],['HAMSTER / 28.84M','努力成为压切长谷部的仓鼠。','private-28.84m']]
 const music=[['1000年生きてる','いよわ feat. 初音ミク','3em-J9yYPAo'],['City Blue','Mili','dUThbdoat00']]
-const pets=['K3','NULL','FISH'], shapes=['----------#--#--/---------######-/---------##-##-#/##-------######-/--###########---/--##########----/--##########----/--##-#---#-#----','---------#---#--/---------#####--/--------##-##-#-/--###########---/-###--##-#-#----/####--###-###---/#-#########-----/--#-#---#-#-----','------####----/#----#######--/##--######-##-/##############/##--########--/#----######---/------###-----']
+const pets=['K3','NULL','FISH','HAM'], shapes=['----------#--#--/---------######-/---------##-##-#/##-------######-/--###########---/--##########----/--##########----/--##-#---#-#----','---------#---#--/---------#####--/--------##-##-#-/--###########---/-###--##-#-#----/####--###-###---/#-#########-----/--#-#---#-#-----','------####----/#----#######--/##--######-##-/##############/##--########--/#----######---/------###-----','---##----##---/--##########--/--##########--/-###-####-###-/-############-/--####--####--/---########---/----##--##----']
 // One local save per browser. Only store counters and unlocked IDs.
 const slot='qymd-pocket.save.1'
 let restored={},saved=false
@@ -90,16 +106,18 @@ try{restored=JSON.parse(localStorage.getItem(slot))||{}}catch{}
 const counts=pets.map((_,i)=>Number.isSafeInteger(restored.pets?.[i])&&restored.pets[i]>0?restored.pets[i]:0)
 const cards=new Set(games.map(g=>g[2]).filter(id=>Array.isArray(restored.cards)&&restored.cards.includes(id)))
 const tracks=new Set(music.map(m=>m[2]).filter(id=>Array.isArray(restored.tracks)&&restored.tracks.includes(id)))
+let casts=Number.isSafeInteger(restored.casts)?restored.casts:0
+let laps=Number.isSafeInteger(restored.laps)&&restored.laps>0?restored.laps:0
 let bonus=restored.bonus===true
 const trophies=()=>[
  [cards.size===games.length,'卡带收藏家','插入全部卡带',cards.size+'/'+games.length],
- [counts.every(Boolean),'散步小队','摸摸每个伙伴',counts.filter(Boolean).length+'/3'],
+ [counts.every(Boolean),'散步小队','摸摸每个伙伴',counts.filter(Boolean).length+'/'+pets.length],
  [tracks.size===music.length,'双面唱片','点播两首原唱',tracks.size+'/2'],
  [bonus,'千年存档','试试点唱片','？']
 ]
 function save(){
  try{
-   localStorage.setItem(slot,JSON.stringify({pets:counts,cards:[...cards],tracks:[...tracks],bonus}))
+   localStorage.setItem(slot,JSON.stringify({casts,pets:counts,cards:[...cards],tracks:[...tracks],laps,bonus}))
    saved=true
  }catch{saved=false}
  $('save').textContent='★ 存档 '+trophies().filter(t=>t[0]).length+'/4'
@@ -115,13 +133,120 @@ const journal=[
 ]
 let mode='home',row=0,items=[],game=0,petMsg='选一位小伙伴摸摸。',code='',playing=-1
 function icon(i){return '<svg viewBox="0 0 18 12" shape-rendering="crispEdges">'+shapes[i].split('/').map((s,y)=>[...s].map((v,x)=>v==='#'?'<rect x="'+(x+1)+'" y="'+(y+2)+'" width="1" height="1"/>':'').join('')).join('')+'</svg>'}
-function show(next,r=0){mode=next;row=r;if(mode==='game')cards.add(games[game][2]);if(mode==='secret')bonus=true;save();paint()}
-function paint(){
+let afkTimer,frame,spellAt=-10000,sceneStart,variant,returnMode
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+function idle(){
+ clearTimeout(afkTimer)
+ if(mode==='home'&&playing<0&&!document.hidden&&!reduced.matches)
+   afkTimer=setTimeout(()=>show('afk'),15000)
+}
+for(const event of ['pointerdown','keydown','visibilitychange','scroll'])document.addEventListener(event,idle,true)
+function camp(){
+ panel.innerHTML='<canvas width="240" height="96" aria-label="科学家火车系与四只小伙伴的月夜营地"></canvas><div class="idtag">科学家火车系 <small>AFK</small></div><button data-action="cast" id="cast"></button>'
+ variant=Math.random()<.5?0:1
+ sceneStart=performance.now()
+ spellAt=-10000
+ const c=panel.querySelector('canvas').getContext('2d')
+ const ink='#151320',white='#fff5da',light='#ffd376',red='#ec3e57'
+ function r(x,y,w=1,h=1,color=white){c.fillStyle=color;c.fillRect(Math.round(x),Math.round(y),w,h)}
+ function star(x,y,n,col){r(x-n,y,n*2+1,1,col);r(x,y-n,1,n*2+1,col)}
+ function disk(x,y,s,col){for(let i=-s;i<=s;i++){let a=Math.round(Math.sqrt(s*s-i*i));r(x-a,y+i,a*2+1,1,col)}}
+ const colors={x:ink,r:red,w:white,b:'#56243e',p:'#ff9d90',g:light,h:'#a31840',v:'#9279a3'}
+ function draw(rows,x,y,palette=colors){
+ rows.forEach((line,j)=>[...line].forEach((k,i)=>{if(palette[k])r(x+i,y+j,1,1,palette[k])}))
+ }
+ const head=[
+ '......gg.....gg','.....grgxxxxgrg','....xhhhhrrhhhx','...xbrxxxxxxxrrx','..xxbxxxxbbxbgggx',
+ '..xrgggggggggwgwgx','...xxhrrrrhhhwwwx','..hrbhhbbhbrbgwgx','..rhbhbwwbwwbhgh','..rhbbwxxwwwxxwx',
+ '..hrbhwxxwwwxxwx','...hbbppwwwwwwpx','....xhbwwwwwwwx','......xxggggxx']
+ const coat=['.....xwbhrrghx','....xwwbhrhghwx','....xwwbhrrggwx','....xwwbhrhghwwx','...xwwxbhrhghxwx','...xwwxgrrrgrxpx','...xppxhhhhhhgx','....xxgxxxxxxxg','.....xxbbxbbxx']
+ const boots=['......xppxxppx','......xwwxxwwx','......xwwxxwwx','......xwwxxwwx','......xwwxxwwx','......xggxxggx','......xxxxbxxxx']
+ function girl(x,y,walk,fly,t,cast){
+ const wave=Math.sin(t*4)
+ if(fly){
+   for(let j=0;j<42;j++)r(x-11+j,y+24-Math.floor(j/8),1,2,j<9?'#81527c':light)
+   for(let i=0;i<8;i++)r(x-15+i%3,y+21+i,10-i%3,1,i%2?'#693556':'#ae6587')
+   r(x-6,y+22,2,5,light)
+ }
+ for(let side of [-1,1]){
+   for(let i=0;i<19;i++){
+    const a=x+8+side*(9+Math.sin(i*.36+wave*.6)*2+i*.22)-i*(walk?.28:0)
+    r(a-1,y+6+i,i<14?4:2,1,ink);r(a,y+6+i,i<10?3:1,1,'#a31840')
+    if(i<12)r(a,y+6+i,1,1,red)
+   }
+ }
+ draw(head,x,y);draw(coat,x,y+14)
+ if(!walk&&!fly){
+   draw(['.....xbxbxppwwwx','.....xxxxxxpwwwwx','......xxxxxxxwwggx','..............xxxx'],x,y+23)
+ }else draw(boots,x,y+23-(walk&&wave>0?1:0))
+ let a=x+19,b=y+(cast?6:12)+wave
+ for(let i=0;i<17;i++)r(a-i*.32,b+i,1,1,light)
+ disk(a,b,3,'#9e2643');disk(a,b,2,'#f87737');star(a,b,1,white)
+ if(cast)for(let i=0;i<7;i++)star(a+Math.cos(i*4+t)*7,b+Math.sin(i*4+t)*7,0,light)
+ if(!fly)for(let side of [-1,1]){
+   let f=x+8+side*18,g=y+6+Math.sin(t*4+side)*2
+   disk(f,g,2,red);r(f,g-4,1,4,red);r(f+1,g-5,1,2,red);r(f,g-1,1,3,light)
+ }
+ }
+ let last=-1
+ function render(now){if(!reduced.matches&&Math.floor(now/80)===last){frame=requestAnimationFrame(render);return}last=Math.floor(now/80)
+ const t=reduced.matches?6:Math.floor((now-sceneStart)/80)*.08
+ const loop=t%16,walk=t<2&&spellAt<0,fly=!walk&&!!(variant^Math.floor(t/16)%2)
+ const dt=reduced.matches?99:(now-spellAt)/1000
+ const jump=dt<1.5?dt:loop-9
+ const cast=jump>=0&&jump<1.5
+ r(0,0,240,96,ink)
+ for(let i=0;i<58;i++)star(i*79%239,3+i*i*13%53,(i+Math.floor(t*2))%19===0?1:0,i%4?'#827693':white)
+ disk(196,24,13,white);disk(201,20,12,ink)
+ for(let i=0;i<5;i++)r(164+i*7,32+i%3*2,27,2,'#645777')
+ for(let x=0;x<240;x+=2){
+   let h=47+Math.sin(x*.074)*5+Math.cos(x*.13)*4
+   r(x,h,2,35,'#443858');r(x,58+Math.cos(x*.1)*4,2,25,'#302942')
+ }
+ for(let i=0;i<22;i++){
+  let x=i*11,h=5+i*i%17
+  r(x,72-h,10,h,ink);r(x+3,70-h,3,3,ink)
+  if(i%3)r(x+2,75-h,2,2,light)
+ }
+ r(0,69,240,27,ink)
+ for(let i=0;i<240;i++){r(i,69-i*i%3,1,4,'#837690');if(i%5===0)r(i,74+i*i%7,2,1,'#544059')}
+ for(let i=0;i<24;i++)r(i*23%240,62+Math.sin(t+i*3)*5,1,1,light)
+ girl(walk?-19+t*34:49,walk?38+Math.sin(t*17):fly?26+Math.sin(t*3)*3:42,walk,fly,t,cast)
+ shapes.forEach((shape,i)=>{
+ let age=spellAt>=0?6:t-2-i*.52,x=[99,138,176,207][i],y=i===2?49+Math.sin(t*4)*3:60
+ if(age<0)return
+ if(i===3&&cast){y-=34*Math.sin(Math.PI*jump/1.5);x+=Math.sin(jump*4)*10}
+ if(age<.5||i===3&&cast)for(let j=0;j<6;j++)star(x+8+Math.cos(j+t)*13,y+4+Math.sin(j+t)*10,1,light)
+ if(age<.25)return
+ if(i===2){r(x+17,y-4,2,2);r(x+19,y-8)}
+ if(i===1)r(x+15,y+6,4,1,light)
+ draw(shape.split('/'),x,y+(i===0?Math.round(Math.sin(t*5)):0),{'#':white})
+ if(i===3)r(x+3,y+6,8,1,red)
+ })
+ if(dt>=1.5&&$('cast').textContent.startsWith('吱'))$('cast').textContent='A 挥杖　✦ '+String(casts).padStart(3,'0')+'　·　B 返回'
+ if(!reduced.matches)frame=requestAnimationFrame(render)
+ }
+ $('cast').textContent='A 挥杖　✦ '+String(casts).padStart(3,'0')+'　·　B 返回'
+ render(sceneStart)
+}
+function castSpell(){
+ if(mode!=='afk')return
+ spellAt=performance.now()
+ casts++;save()
+ $('cast').textContent='吱！　✦　'+String(casts).padStart(3,'0')+'　·　B 返回'
+}
+
+
+function show(next,r=0){
+ if(next==='afk')returnMode=mode
+ mode=next;row=r;if(mode==='game')cards.add(games[game][2]);if(mode==='secret')bonus=true;save();paint()}
+function paint(){cancelAnimationFrame(frame);idle()
 let title='',info='',body=''
 $('machine').classList.toggle('open',mode!=='home')
 document.querySelectorAll('nav button,#rack button').forEach(b=>b.classList.toggle('on',b.dataset.action===(mode==='game'?String(game):mode)))
 items=[]
 switch(mode){
+case 'afk':camp();return
 case 'home':panel.innerHTML='<button class="home" aria-label="按 START 开机" data-action="menu"></button>';return
 case 'menu':title='QYMD / SAVE 01';items=[['GAME LIBRARY　游戏卡带','library'],['MUSIC PLAYER　音乐','music'],['PET ROOM　宠物房','pets'],['ABOUT ME　个人档案','about'],['SAVE FILE　存档','save']];break
 case 'save':
@@ -133,14 +258,23 @@ case 'journal':
  title='QYMD　/　2026'
  items=journal.map(([date,title,action])=>[date+'　'+title,action]);break
 case 'library':title='GAME LIBRARY';items=games.map((g,i)=>['0'+(i+1)+'　'+g[0],String(i)]);break
-case 'game':title='0'+(game+1)+' / '+games[game][0];info=games[game][1];items=[['打开项目　GITHUB ↗','repo'],['退出卡带','library']];break
+case 'game':
+ if(games[game][2]==='private-28.84m'){
+   title='05 / 28.84M　·　PRIVATE BUILD'
+   const replies=['主……瓜子。','主命？吱！','正在练习压切葵花籽。','主，请再给我一颗。','主命とあらば！']
+   const msg=laps?replies[(laps-1)%replies.length]:'目标是压切长谷部，目前是仓鼠。'
+   info='<div class="lab"><img alt="披风仓鼠在滚轮上跑步" src="assets/wheel.gif"><div>'+[['智力',1],['忠诚',10],['野心',10],['体积',1]].map(([label,n])=>'<div>'+label+' <b>'+('■'.repeat(n)+'□'.repeat(10-n))+'</b></div>').join('')+'</div></div><div class="quote" aria-live="polite">'+msg+'</div>'
+   items=[['A 加训一圈　·　'+String(laps).padStart(3,'0')+' 圈','train']]
+   break
+ }
+ title='0'+(game+1)+' / '+games[game][0];info=games[game][1];items=[['打开项目　GITHUB ↗','repo'],['退出卡带','library']];break
 case 'music':title='SOUND TEST　♪';info='<small>原唱 / ORIGINAL　 ·　 A 播放　 B 返回</small>';items=music.map((m,i)=>[(i===playing?'♫ ':'0'+(i+1)+' ')+m[0]+'　'+m[1],'track'+i]);break
 case 'secret':title='BONUS TRACK　♥';info='给你和 K3。<br>1000年生きてる。';items=[['♪ いよわ feat. 初音ミク','track0']];break
-case 'pets':title='PET ROOM　03 / 03';info=petMsg;items=pets.map((p,i)=>[icon(i)+p+' ♥ '+counts[i],'pet'+i]);break
-case 'about':title='PLAYER 01 / 企业名单';info='qymd-NOT-official　·　LOCATION 404<br>养一只狗，养一头牛，还要遛一条鱼。';items=[['GitHub ↗','profile'],['给我留言 ↗','guest']];break
+case 'pets':title='PET ROOM　04 / 04';info=petMsg;items=pets.map((p,i)=>[icon(i)+p+' ♥ '+counts[i],'pet'+i]);break
+case 'about':title='PLAYER 01 / 企业名单';info='qymd-NOT-official　·　LOCATION 404<br>养一只狗，养一头牛，还要遛一条鱼。';items=[['科学家火车系　/　AFK','afk'],['GitHub ↗','profile'],['给我留言 ↗','guest']];break
 }
 body=items.map(([name,act],i)=>'<button class="'+(row===i?'sel':'')+'" data-action="'+act+'">'+(mode==='pets'?'':row===i?'▶　':'　　')+name+'</button>').join('')
-panel.innerHTML=(mode==='music'||mode==='secret'?'<div class="disc" title="★"></div>':'')+'<h2>'+title+'</h2>'+(mode==='save'?info:info?'<p>'+info+'</p>':'')+'<div class="'+(mode==='pets'?'pets':'list')+'">'+body+'</div>'
+panel.innerHTML=(mode==='music'||mode==='secret'?'<div class="disc" title="★"></div>':'')+'<h2>'+title+'</h2>'+((mode==='save'||info.startsWith('<div class="lab'))?info:info?'<p>'+info+'</p>':'')+'<div class="'+(mode==='pets'?'pets':'list')+'">'+body+'</div>'
 }
 function play(i){
 const [song,artist,id]=music[i];playing=i;tracks.add(id);save();if(mode==='music')row=i
@@ -159,14 +293,20 @@ $('retry').onclick=()=>play(playing)
 $('close').onclick=()=>{$('player').replaceChildren();$('video').hidden=true;playing=-1;paint()}
 function act(k){
 if(!k)return
+if(mode==='afk'){
+ if(k==='go'||k==='cast')return castSpell()
+ if(['next','prev','back'].includes(k))return show(returnMode==='about'?'about':'home')
+}
+if(k==='train'){laps++;save();paint();return}
 if(k==='go')return act(mode==='home'?'menu':items[row][1])
 if(k==='next'||k==='prev'){if(mode==='home')return show('menu');row=(row+(k==='next'?1:-1)+items.length)%items.length;paint();return}
 if(k==='back')return show(({journal:'save',menu:'home',home:'home',game:'library',secret:'music'})[mode]||'menu',mode==='game'?game:0)
 if(k==='walk'){window.open(url+'qymd-NOT-official/blob/main/assets/walking-my-favorites.gif','_blank','noopener');return}
+if(k==='repo'&&games[game][2]==='private-28.84m')return
 if(k==='repo'||k==='profile'||k==='guest'){window.open(url+(k==='repo'?games[game][2]:k==='guest'?'qymd-NOT-official/issues':''),'_blank','noopener');return}
 if(/^\d+$/.test(k)&&Number(k)<games.length){game=Number(k);return show('game')}
 if(k.startsWith('track'))return play(Number(k.slice(-1)))
-if(/^pet[012]$/.test(k)){row=Number(k.slice(-1));counts[row]++;save();petMsg=['汪！　K3 摇起了尾巴。','哞。　NULL 慢慢嚼着草。','咕噜咕噜。　鱼吐了个泡泡。'][row];paint();panel.querySelector('.sel svg').classList.add('pop');return}
+if(/^pet[0123]$/.test(k)){row=Number(k.slice(-1));counts[row]++;save();petMsg=['汪！　K3 摇起了尾巴。','哞。　NULL 慢慢嚼着草。','咕噜咕噜。　鱼吐了个泡泡。','吱！　仓鼠把瓜子藏进了披风。'][row];paint();panel.querySelector('.sel svg').classList.add('pop');return}
 show(k)
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-action]');if(b)act(b.dataset.action);else if(mode==='music'&&e.target.closest('.disc'))show('secret')})
@@ -179,4 +319,6 @@ const a=({arrowleft:'prev',arrowup:'prev',arrowdown:'next',arrowright:'next',ent
 if(a){e.preventDefault();act(a)}
 })
 paint()
+if(location.hash==='#hamster')act('4')
+if(location.hash==='#afk')show('afk')
 </script></html>
