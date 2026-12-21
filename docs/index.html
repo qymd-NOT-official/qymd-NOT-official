@@ -14,7 +14,7 @@ img{display:block;width:100%;image-rendering:pixelated}
 #panel{position:absolute;left:18.657%;top:18.35%;width:62.686%;height:62.385%;background:var(--ink);color:var(--paper);font-size:1.75cqw;display:flex;flex-direction:column;justify-content:center;padding:1.3cqw 2cqw;overflow:hidden;line-height:1.35}
 [hidden]{display:none!important}
 #panel h2{font-size:2.2cqw;margin:0 0 1cqw;letter-spacing:.14em;border-bottom:1px dashed;padding-bottom:.6cqw}
-#panel button,#panel a{text-align:left;display:block;padding:.34cqw .65cqw;width:100%;white-space:nowrap}
+#panel button,#panel a{text-align:left;display:block;padding:.28cqw .65cqw;width:100%;white-space:nowrap}
 #panel button:hover,#panel .sel,#panel a:hover{background:var(--paper);color:var(--ink)}
 #panel button:focus-visible,#panel a:focus-visible{outline-offset:0;outline-width:1px}
 #panel small{font-size:1.42cqw;opacity:.8}
@@ -31,7 +31,7 @@ img{display:block;width:100%;image-rendering:pixelated}
 kbd{font:inherit;display:inline-block;min-width:21px;background:var(--paper);padding:0 4px;border:1.5px solid;border-radius:4px;box-shadow:0 2px var(--ink);text-align:center;margin-right:6px}
 .strip{margin:0 1% 15px;letter-spacing:.12em}.strip:after{content:"";flex:1;height:4px;border-block:1px solid}.strip span{order:2}
 #rack{display:flex;justify-content:space-evenly;gap:2%;padding:0 3%}
-#rack button{position:relative;width:29%;transition:transform .14s steps(3);filter:drop-shadow(0 4px #1515181c)}
+#rack button{position:relative;width:23.5%;transition:transform .14s steps(3);filter:drop-shadow(0 4px #1515181c)}
 #rack button:hover,#rack button:focus-visible,#rack .on{transform:translateY(-8px)}
 footer{margin:24px 1% 0;border-top:1px solid;padding:14px 0;font-size:12px}
 .bar{padding:10px 16px;background:var(--ink);color:var(--paper);flex-wrap:wrap}
@@ -44,7 +44,7 @@ iframe{display:block;max-width:100%;width:560px;aspect-ratio:16/9;margin:auto;mi
 #panel .pets button{width:32%;text-align:center}
 #panel .pets svg.pop{animation:pop .5s steps(4)}
 @keyframes pop{50%{transform:translateY(-2cqw)}}
-@media(max-width:680px){main{padding:16px 9px}header{flex-wrap:wrap;gap:10px;margin-bottom:15px}nav{font-size:12px;gap:12px}.brand{font-size:16px}.guide{gap:10px;font-size:11px;margin:14px 0 24px}.strip{font-size:12px}#rack{padding:0;gap:0}#rack button{width:33%}footer{font-size:10px}.bar{font-size:12px;gap:8px}#machine.open{aspect-ratio:1.7}#machine.open>img,.open #dpad,.open .hit{display:none}#machine.open #panel{inset:0;width:100%;height:100%;font-size:3.45cqw;border-radius:10px;padding:4cqw}#panel h2{font-size:4cqw}#panel small{font-size:3cqw}#panel button,#panel a{padding:1cqw}.pets svg{width:21cqw;height:17cqw}}
+@media(max-width:680px){main{padding:16px 9px}header{flex-wrap:wrap;gap:10px;margin-bottom:15px}nav{font-size:12px;gap:12px}.brand{font-size:16px}.guide{gap:10px;font-size:11px;margin:14px 0 24px}.strip{font-size:12px}#rack{padding:0;gap:8px 0;flex-wrap:wrap}#rack button{width:46%}footer{font-size:10px}.bar{font-size:12px;gap:8px}#machine.open{aspect-ratio:1.7}#machine.open>img,.open #dpad,.open .hit{display:none}#machine.open #panel{inset:0;width:100%;height:100%;font-size:3.45cqw;border-radius:10px;padding:4cqw}#panel h2{font-size:4cqw}#panel small{font-size:3cqw}#panel button,#panel a{padding:1cqw}.pets svg{width:21cqw;height:17cqw}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .disc{position:absolute;right:2cqw;top:8.8cqw;width:12.5cqw;aspect-ratio:1;border:2px solid white;border-radius:50%;background:radial-gradient(circle,var(--ink) 4%,white 5% 22%,transparent 23%),repeating-radial-gradient(circle,transparent 0 7%,#55555a 8% 9%),conic-gradient(var(--ink) 12%,#aaa 13% 18%,var(--ink) 19% 62%,#aaa 63% 68%,var(--ink) 69%);animation:rotate 6s linear infinite;cursor:pointer}
 @keyframes rotate{to{transform:rotate(360deg)}}
@@ -70,15 +70,17 @@ iframe{display:block;max-width:100%;width:560px;aspect-ratio:16/9;margin:auto;mi
 </div>
 <div class="guide"><button data-action="menu"><kbd>START</kbd>菜单</button><button data-action="next"><kbd>← →</kbd>选择</button><button data-action="go"><kbd>A</kbd>确定</button><button data-action="back"><kbd>B</kbd>返回</button></div>
 <section id="video" hidden><div class="bar"><strong id="track"></strong><a id="source" target="_blank" rel="noopener">YouTube ↗</a><button id="retry">重试</button><button id="close" aria-label="关闭播放器">✕ 关闭</button></div><div id="player"></div></section>
-<div class="strip">GAME LIBRARY <span>03 / 03</span></div>
+<div class="strip">GAME LIBRARY <span>04 / 04</span></div>
 <div id="rack">
 <button data-action="0"><img src="assets/takopus.gif" alt="Takopus 本丸助手"></button>
 <button data-action="1"><img src="assets/hasebe-koshirae-notes.gif" alt="压切长谷部刀拵考证"></button>
 <button data-action="2"><img src="assets/node-doctor.gif" alt="节点医生"></button>
+<button data-action="3"><img src="assets/rvc-cover-workflow.gif" alt="RVC Cover 翻唱工作流"></button>
 </div>
 <footer><span>QYMD / SAVE 01 · WALKING MY FAVORITES</span><a href="https://github.com/qymd-NOT-official" target="_blank" rel="noopener">GITHUB ↗</a></footer></main><script>
 const $=id=>document.getElementById(id), panel=$('panel'), url='https://github.com/qymd-NOT-official/'
-const games=[['Takopus','一个会慢慢认识你的刀剑乱舞助手。<br>只靠规则和经验，饭团能有多聪明？','Takopus'],['HASEBE / 1575','信长赠刀时，压切长谷部配着怎样的拵？<br>一段从史料、旧藏与实物出发的考证。','hasebe-koshirae-notes'],['NODE DOCTOR','给代理节点做体检，给掉线的出口找替补。<br>一位用 Python 写成的值班医生。','node-doctor']]
+const games=[['Takopus','一个会慢慢认识你的刀剑乱舞助手。<br>只靠规则和经验，饭团能有多聪明？','Takopus'],['HASEBE / 1575','信长赠刀时，压切长谷部配着怎样的拵？<br>一段从史料、旧藏与实物出发的考证。','hasebe-koshirae-notes'],['NODE DOCTOR','给代理节点做体检，给掉线的出口找替补。<br>一位用 Python 写成的值班医生。','node-doctor'],
+ ['RVC COVER','从分离人声、分析音域到拼接混音。<br>仅含翻唱工作流，长谷部请自备。','rvc-cover-workflow']]
 const music=[['1000年生きてる','いよわ feat. 初音ミク','3em-J9yYPAo'],['City Blue','Mili','dUThbdoat00']]
 const pets=['K3','NULL','FISH'], shapes=['----------#--#--/---------######-/---------##-##-#/##-------######-/--###########---/--##########----/--##########----/--##-#---#-#----','---------#---#--/---------#####--/--------##-##-#-/--###########---/-###--##-#-#----/####--###-###---/#-#########-----/--#-#---#-#-----','------####----/#----#######--/##--######-##-/##############/##--########--/#----######---/------###-----']
 // One local save per browser. Only store counters and unlocked IDs.
@@ -90,7 +92,7 @@ const cards=new Set(games.map(g=>g[2]).filter(id=>Array.isArray(restored.cards)&
 const tracks=new Set(music.map(m=>m[2]).filter(id=>Array.isArray(restored.tracks)&&restored.tracks.includes(id)))
 let bonus=restored.bonus===true
 const trophies=()=>[
- [cards.size===games.length,'卡带收藏家','插入三张卡带',cards.size+'/3'],
+ [cards.size===games.length,'卡带收藏家','插入全部卡带',cards.size+'/'+games.length],
  [counts.every(Boolean),'散步小队','摸摸每个伙伴',counts.filter(Boolean).length+'/3'],
  [tracks.size===music.length,'双面唱片','点播两首原唱',tracks.size+'/2'],
  [bonus,'千年存档','试试点唱片','？']
@@ -108,6 +110,7 @@ const journal=[
  ['09.23','开始追查长谷部的拵','1'],
  ['10.03','第一次带它们散步','walk'],
  ['11.26','节点医生来值班了','2'],
+ ['12.02','翻唱工作流开始录音','3'],
  ['12.21','掌机开机，三位伙伴到齐','home']
 ]
 let mode='home',row=0,items=[],game=0,petMsg='选一位小伙伴摸摸。',code='',playing=-1
@@ -161,7 +164,7 @@ if(k==='next'||k==='prev'){if(mode==='home')return show('menu');row=(row+(k==='n
 if(k==='back')return show(({journal:'save',menu:'home',home:'home',game:'library',secret:'music'})[mode]||'menu',mode==='game'?game:0)
 if(k==='walk'){window.open(url+'qymd-NOT-official/blob/main/assets/walking-my-favorites.gif','_blank','noopener');return}
 if(k==='repo'||k==='profile'||k==='guest'){window.open(url+(k==='repo'?games[game][2]:k==='guest'?'qymd-NOT-official/issues':''),'_blank','noopener');return}
-if(/^[0-2]$/.test(k)){game=Number(k);return show('game')}
+if(/^\d+$/.test(k)&&Number(k)<games.length){game=Number(k);return show('game')}
 if(k.startsWith('track'))return play(Number(k.slice(-1)))
 if(/^pet[012]$/.test(k)){row=Number(k.slice(-1));counts[row]++;save();petMsg=['汪！　K3 摇起了尾巴。','哞。　NULL 慢慢嚼着草。','咕噜咕噜。　鱼吐了个泡泡。'][row];paint();panel.querySelector('.sel svg').classList.add('pop');return}
 show(k)
