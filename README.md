@@ -1,3 +1,9 @@
 <p align="center">
-  <img src="./assets/walking-my-favorites.gif" alt="Walking my dog, walking my cow, walking my fish. walking my favorites." width="800" />
+  <a href="https://qymd-not-official.github.io/qymd-NOT-official/"><img width="100%" src="docs/assets/pocket.gif" alt="START · 打开 QYMD Pocket 掌机"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/qymd-NOT-official/Takopus"><img width="32%" src="docs/assets/takopus.gif" alt="Takopus · 本丸助手"></a>
+  <a href="https://github.com/qymd-NOT-official/hasebe-koshirae-notes"><img width="32%" src="docs/assets/hasebe-koshirae-notes.gif" alt="压切长谷部 · 刀拵考证"></a>
+  <a href="https://github.com/qymd-NOT-official/node-doctor"><img width="32%" src="docs/assets/node-doctor.gif" alt="Node Doctor · 节点医生"></a>
 </p>
